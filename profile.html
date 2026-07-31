@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <img src="profile.jpg" alt="Profile" class="profile-pic">
+
+        <input
+        type="file"
+        id="fileInput"
+        accept="image/*">
+
+        <br><br>
+
+        <button onclick="uploadPhoto()">
+            📷 Upload Photo
+        </button>
+
+        <h2>Priya Ranjan</h2>
+
+        <p>📧 user@gmail.com</p>
+
+        <p>📱 1234567890</p>
+
+        <button onclick="window.location.href='dashboard.html'">
+            🏠 Back To Dashboard
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function uploadPhoto(){
+
+    let file =
+    document.getElementById("fileInput")
+    .files[0];
+
+    if(!file){
+        alert("Please select a photo");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e){
+
+        let imageData = e.target.result;
+
+        document
+        .querySelector(".profile-pic")
+        .src = imageData;
+
+        localStorage.setItem(
+            "profilePhoto",
+            imageData
+        );
+
+        alert("Photo Uploaded Successfully ✅");
+    };
+
+    reader.readAsDataURL(file);
+}
+
+window.onload = function(){
+
+    let savedPhoto =
+    localStorage.getItem("profilePhoto");
+
+    if(savedPhoto){
+
+        document
+        .querySelector(".profile-pic")
+        .src = savedPhoto;
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="profile-icon" onclick="window.location.href='profile.html'">
+    <img id="dashboardProfile" src="profile.jpg" alt="Profile">
+</div>
+
+<button class="logout-btn" onclick="logout()">
+    Logout
+</button>
+
+<div class="dashboard">
+
+    <div class="box" onclick="window.location.href='gallery.html'">
+        <img src="photo1.jpg" alt="">
+        <h3>Gallery</h3>
+    </div>
+
+    <div class="box" onclick="window.location.href='editing.html'">
+        <img src="photo2.jpg" alt="">
+        <h3>Editing</h3>
+    </div>
+
+    <div class="box" onclick="window.location.href='videos.html'">
+        <img src="photo3.jpg" alt="">
+        <h3>Videos</h3>
+    </div>
+
+    <div class="box" onclick="window.location.href='contact.html'">
+        <img src="photo4.jpg" alt="">
+        <h3>Contact</h3>
+    </div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+    let savedPhoto =
+    localStorage.getItem("profilePhoto");
+
+    if(savedPhoto){
+
+        document
+        .getElementById("dashboardProfile")
+        .src = savedPhoto;
+    }
+}
+
+function logout(){
+    window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
